@@ -86,6 +86,17 @@ def test_desktop_first_run(b, url):
     ctx.close()
 
 
+def test_search_text_is_readable(b, url):
+    ctx = b.new_context(viewport={'width': 1300, 'height': 760})
+    pg, errs = page_with_errors(ctx)
+    pg.goto(url); pg.wait_for_timeout(1000); pg.keyboard.press('Escape')
+    pg.fill('#searchQ', 'Pompeii')
+    r, g, bl = pg.evaluate("getComputedStyle(document.getElementById('searchQ')).color.match(/\\d+/g).slice(0, 3).map(Number)")
+    assert r + g + bl > 450, f'typed search text must be light on the dark box, got rgb({r},{g},{bl})'
+    assert not errs, errs
+    ctx.close()
+
+
 def test_navigation(b, url):
     ctx = b.new_context(viewport={'width': 1300, 'height': 760}, geolocation={'latitude': 51.5007, 'longitude': -0.1246}, permissions=['geolocation'])
     pg, errs = page_with_errors(ctx)
@@ -210,7 +221,7 @@ def test_fly_now(b, url):
     ctx.close()
 
 
-TESTS = [test_desktop_first_run, test_navigation, test_mobile, test_survey_never_hidden_under_imagery, test_threats_and_report, test_fly_now]
+TESTS = [test_desktop_first_run, test_search_text_is_readable, test_navigation, test_mobile, test_survey_never_hidden_under_imagery, test_threats_and_report, test_fly_now]
 
 if __name__ == '__main__':
     failed = 0
