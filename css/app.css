@@ -142,6 +142,15 @@ button.cta:hover:not(:disabled) { background: #5bf09b; border-color: #b4ffd3; }
 @keyframes cta-pulse { 0% { box-shadow: 0 0 0 0 rgba(61,220,132,.6), 0 2px 8px rgba(0,0,0,.45); } 70%, 100% { box-shadow: 0 0 0 14px rgba(61,220,132,0), 0 2px 8px rgba(0,0,0,.45); } }
 @media (prefers-reduced-motion: reduce) { #drawBar:not(.has-mission) button.cta { animation: none; } }
 
+/* Fly now: skips the setup and starts a simulation. Amber, so it reads as a different action from the green Draw area. */
+button.fly, #hudRun.fly, #hudRun.fly.next:not(:disabled) { background: #ffb020; border-color: #ffd37a; color: #2a1a00; font-weight: 700; letter-spacing: .01em; box-shadow: 0 0 0 0 rgba(255,176,32,.55), 0 2px 8px rgba(0,0,0,.45); }
+button.fly:hover:not(:disabled) { background: #ffc24d; border-color: #ffe0a3; }
+#drawBar button.fly { padding: 10px 20px; font-size: 14px; }
+#hud #hudRun.fly { min-width: 118px; padding: 7px 16px; font-size: 14px; animation: fly-pulse 2s ease-out infinite; }
+#tour button.fly.wide { display: block; width: 100%; margin-top: 8px; padding: 8px 12px; }
+@keyframes fly-pulse { 0% { box-shadow: 0 0 0 0 rgba(255,176,32,.6), 0 2px 8px rgba(0,0,0,.45); } 70%, 100% { box-shadow: 0 0 0 12px rgba(255,176,32,0), 0 2px 8px rgba(0,0,0,.45); } }
+@media (prefers-reduced-motion: reduce) { #hud #hudRun.fly { animation: none; } }
+
 #report { position: fixed; inset: 0; z-index: 3000; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 12px; }
 #report .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; width: min(820px, 100%); max-height: 100%; overflow-y: auto; padding: 14px 16px; }
 #report .head { display: flex; align-items: center; gap: 10px; }

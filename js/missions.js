@@ -91,7 +91,6 @@ export function syncDrawBar() {
   $('dgSteps').children[0].className = n >= drawNeed() ? 'done' : 'now';
   $('dgSteps').children[1].className = n >= drawNeed() ? 'now' : '';
   $('map').classList.toggle('pen-mode', penOn());
-  $('hudRun').classList.toggle('next', !S.drawing && !$('btnRun').disabled && $('btnRun').textContent === 'Start');   // one highlighted button at a time
 }
 function setTool(t) {
   drawTool = t; if (!S.drawing) return;
@@ -181,7 +180,7 @@ export function adoptPoly(poly, mode, label) {
   if (label) S.map.fitBounds(layers.poly.getBounds().pad(0.3));
   saveMission().then(() => refreshMissionList(S.mission.id));
   logEvent(`${mode === 'facade' ? 'Wall' : 'Area'} defined: ${S.P.cells.length} cells, ${S.mission.params.n} drones, seed ${S.mission.params.seed}`, 'plan');
-  setControls(); setHint('Plan ready. Press Start on the map; use “Break a link” (top left of the map) to test failover.' + (unhid ? ' The survey layers were hidden or under another layer, so they were brought to the front.' : ''));
+  setControls(); setHint('Plan ready. Press Fly now on the map; use “Break a link” (top left of the map) to test failover.' + (unhid ? ' The survey layers were hidden or under another layer, so they were brought to the front.' : ''));
   tourSignal('draw');
 }
 S.map.on('click', e => {

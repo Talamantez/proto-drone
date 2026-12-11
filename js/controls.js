@@ -68,7 +68,6 @@ export function setControls() {
   const has = !!S.mission;
   ['btnPlan', 'btnReset', 'btnDelete', 'btnCsv', 'btnManifest', 'btnReport'].forEach(id => $(id).disabled = !has);
   const area = has && (S.mission.params.mode || 'area') === 'area';
-  $('dbDemo').hidden = has;
   $('drawBar').classList.toggle('has-mission', has);
   $('hudFaults').hidden = !has;
   $('threatBox').hidden = !has; document.dispatchEvent(new Event('shields-sync')); $('libSave').disabled = !has;
