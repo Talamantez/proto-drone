@@ -20,14 +20,13 @@ export function flyNow({ keepTour = false } = {}) {
   if (blocked) setHint('That mission needs its heritage checklist ticked, so Fly now loaded the starter mission instead.');
   if (!S.running) $('btnRun').click();
 }
-$('btnFly').onclick = () => flyNow();
-$('dbFly').onclick = () => flyNow();
-
-// While a run is live the two Fly now buttons say so and rest; they come back as soon as it is paused, finished or you start drawing.
-function syncFlyButtons() {
-  const flying = S.running && !S.drawing;
-  for (const id of ['btnFly', 'dbFly']) { const b = $(id); b.textContent = flying ? '✈ Flying…' : '✈ Fly now'; b.disabled = flying; }
-}
+// The header and bottom-bar button follow the run: Fly now to start, Pause while flying, Resume when paused. It is never disabled.
+const flyMode = () => S.drawing ? 'fly' : S.running ? 'pause' : $('btnRun').textContent === 'Resume' ? 'resume' : 'fly';
+const LABEL = { fly: '✈ Fly now', pause: '⏸ Pause', resume: '▶ Resume' };
+function syncFlyButtons() { const label = LABEL[flyMode()]; for (const id of ['btnFly', 'dbFly']) $(id).textContent = label; }
+const press = () => flyMode() === 'fly' ? flyNow() : $('btnRun').click();
+$('btnFly').onclick = press;
+$('dbFly').onclick = press;
 const watch = new MutationObserver(syncFlyButtons);
 watch.observe($('btnRun'), { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['disabled'] });
 watch.observe($('drawBar'), { attributes: true, attributeFilter: ['class'] });
