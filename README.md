@@ -14,6 +14,7 @@ npm run serve        # http://localhost:8000
 
 ## Run behaviour
 
+- **Fly now:** the shortcut for learning by doing. It is in the header next to **? Tour**, in the map's bottom bar (always, including while drawing), at the bottom of every tour card, and it is the map's run button before a run starts. It skips whatever you have not set up: it closes the tour, uses the area you were drawing if it has 3 or more corners (otherwise drops it), loads the starter mission if there is none, and starts the run. A heritage mission whose checklist is not ticked is swapped for the starter rather than signed off for you.
 - **Rejoin:** a drone that returns home on a link failsafe relaunches and rejoins its survey path when GCS heartbeats come back (low-battery returns do not rejoin).
 - **Report:** when a run ends (or from Export → Run report) you get coverage, gaps, a recon plan, fleet status, an incident timeline and simulated photo intake with a viewer. The frames are generated placeholders.
 - **Godzilla:** the map button sends a monster across a live area survey. It jams comms near it, destroys drones it reaches and tramples ground (written off). Drones hold clear, the GCS hands lost work to the others and cuts losses if nobody is left; all of it lands in the report.

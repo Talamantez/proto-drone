@@ -28,7 +28,7 @@ const QUICK = [
 
 function launch(a) {
   if (!S.mission || !S.R) return;
-  if (!S.running) { setHint('Press Start first: threats only act on a live survey.'); return; }
+  if (!S.running) { setHint('Press Fly now first: threats only act on a live survey.'); return; }
   let ok;
   if (a.kind === 'area') ok = a.fn();
   else {
