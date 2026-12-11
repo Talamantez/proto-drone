@@ -145,7 +145,6 @@ button.cta:hover:not(:disabled) { background: #5bf09b; border-color: #b4ffd3; }
 /* Fly now: skips the setup and starts a simulation. Amber, so it reads as a different action from the green Draw area. */
 button.fly, #hudRun.fly, #hudRun.fly.next:not(:disabled) { background: #ffb020; border-color: #ffd37a; color: #2a1a00; font-weight: 700; letter-spacing: .01em; box-shadow: 0 0 0 0 rgba(255,176,32,.55), 0 2px 8px rgba(0,0,0,.45); }
 button.fly:hover:not(:disabled) { background: #ffc24d; border-color: #ffe0a3; }
-button.fly:disabled { background: #6b5320; border-color: #8a6d2b; color: #e3d3a6; box-shadow: none; animation: none; }
 #drawBar button.fly { padding: 10px 20px; font-size: 14px; }
 #hud #hudRun.fly { min-width: 118px; padding: 7px 16px; font-size: 14px; animation: fly-pulse 2s ease-out infinite; }
 #tour button.fly.wide { display: block; width: 100%; margin-top: 8px; padding: 8px 12px; }
