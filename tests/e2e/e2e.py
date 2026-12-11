@@ -181,6 +181,9 @@ def test_fly_now(b, url):
     pg.click('#tour [data-a=fly]'); pg.wait_for_timeout(800)
     assert not pg.is_visible('#tour') and pg.evaluate('__app.S.running && !!__app.S.mission'), 'flying, tour closed'
     assert pg.inner_text('#hudRun') == 'Pause', 'once flying, the button is Pause again'
+    assert pg.inner_text('#btnFly') == '✈ Flying…' and pg.is_disabled('#btnFly') and pg.is_disabled('#dbFly'), 'Fly now rests while a run is live'
+    pg.click('#hudRun'); pg.wait_for_timeout(200)
+    assert pg.inner_text('#btnFly') == '✈ Fly now' and not pg.is_disabled('#dbFly'), 'and is back when paused'
     ctx.close()
     # Always at the bottom of the map: with no mission yet, and again while drawing.
     ctx = b.new_context(viewport={'width': 1300, 'height': 760})

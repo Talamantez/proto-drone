@@ -22,3 +22,13 @@ export function flyNow({ keepTour = false } = {}) {
 }
 $('btnFly').onclick = () => flyNow();
 $('dbFly').onclick = () => flyNow();
+
+// While a run is live the two Fly now buttons say so and rest; they come back as soon as it is paused, finished or you start drawing.
+function syncFlyButtons() {
+  const flying = S.running && !S.drawing;
+  for (const id of ['btnFly', 'dbFly']) { const b = $(id); b.textContent = flying ? '✈ Flying…' : '✈ Fly now'; b.disabled = flying; }
+}
+const watch = new MutationObserver(syncFlyButtons);
+watch.observe($('btnRun'), { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['disabled'] });
+watch.observe($('drawBar'), { attributes: true, attributeFilter: ['class'] });
+syncFlyButtons();
