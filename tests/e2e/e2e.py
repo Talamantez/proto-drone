@@ -157,13 +157,13 @@ def test_threats_and_report(b, url):
     ctx = b.new_context(viewport={'width': 1300, 'height': 760})
     pg, errs = page_with_errors(ctx)
     pg.goto(url); pg.wait_for_timeout(1000); pg.keyboard.press('Escape')
-    pg.click('#btnDemo'); pg.wait_for_timeout(1500)
+    pg.click('#btnFly'); pg.wait_for_timeout(1500)
     if pg.is_visible('#tour'): pg.keyboard.press('Escape')
+    assert pg.evaluate('__app.S.running'), 'Fly now starts the run'
     assert pg.is_visible('#btnThreats')
     pg.click('#btnThreats'); assert pg.is_visible('#threatMenu')
     pg.click('#shieldSeg [data-lvl=full]'); assert pg.evaluate('__app.S.mission.def.attest === true && __app.S.mission.def.daa === true')
     pg.click('#shieldSeg [data-lvl=off]'); assert pg.evaluate('!__app.S.mission.def.auth')
-    pg.click('#btnRun'); pg.wait_for_timeout(500)
     pg.click('#threatItems button[data-i="0"]'); pg.wait_for_timeout(300)
     assert pg.evaluate('__app.S.mission.sec.gps') == 1, 'GPS spoof launched from the menu'
     pg.click('#btnReport'); assert pg.is_visible('#report') and 'security' in pg.inner_text('#report').lower()
@@ -171,7 +171,46 @@ def test_threats_and_report(b, url):
     ctx.close()
 
 
-TESTS = [test_desktop_first_run, test_navigation, test_mobile, test_survey_never_hidden_under_imagery, test_threats_and_report]
+def test_fly_now(b, url):
+    # From the very first tour card: skips the tour and the setup, and flies the starter mission.
+    ctx = b.new_context(viewport={'width': 1300, 'height': 760})
+    pg, errs = page_with_errors(ctx)
+    pg.goto(url); pg.wait_for_timeout(1200)
+    assert tour_title(pg).startswith('Welcome') and pg.is_visible('#tour [data-a=fly]'), 'every tour card offers Fly now'
+    assert pg.inner_text('#hudRun') == '✈ Fly now' and not pg.is_disabled('#hudRun'), 'the map button is a Fly now call to action before a run'
+    pg.click('#tour [data-a=fly]'); pg.wait_for_timeout(800)
+    assert not pg.is_visible('#tour') and pg.evaluate('__app.S.running && !!__app.S.mission'), 'flying, tour closed'
+    assert pg.inner_text('#hudRun') == 'Pause', 'once flying, the button is Pause again'
+    assert pg.inner_text('#btnFly') == '✈ Flying…' and pg.is_disabled('#btnFly') and pg.is_disabled('#dbFly'), 'Fly now rests while a run is live'
+    pg.click('#hudRun'); pg.wait_for_timeout(200)
+    assert pg.inner_text('#btnFly') == '✈ Fly now' and not pg.is_disabled('#dbFly'), 'and is back when paused'
+    ctx.close()
+    # Always at the bottom of the map: with no mission yet, and again while drawing.
+    ctx = b.new_context(viewport={'width': 1300, 'height': 760})
+    pg, errs = page_with_errors(ctx)
+    pg.goto(url); pg.wait_for_timeout(1000); pg.keyboard.press('Escape')
+    assert pg.is_visible('#dbFly') and pg.is_visible('#btnFly')
+    pg.click('#dbFly'); pg.wait_for_timeout(800)
+    assert pg.evaluate('__app.S.running'), 'Fly now from the bottom bar with nothing set up'
+    pg.click('#dbDraw'); assert pg.is_visible('#dbFly'), 'still offered while drawing'
+    pg.mouse.click(600, 320); pg.mouse.click(700, 320)
+    pg.click('#dbFly'); pg.wait_for_timeout(800)
+    assert pg.evaluate('!__app.S.drawing && __app.S.running'), 'too few corners: drawing dropped, flying the starter'
+    ctx.close()
+    # A finished-enough drawing is used as it is.
+    ctx = b.new_context(viewport={'width': 1300, 'height': 760})
+    pg, errs = page_with_errors(ctx)
+    pg.goto(url); pg.wait_for_timeout(1000); pg.keyboard.press('Escape')
+    pg.click('#dbDraw')
+    for x, y in [(600, 320), (850, 320), (850, 520)]:
+        pg.mouse.click(x, y)
+    pg.click('#dbFly'); pg.wait_for_timeout(800)
+    assert pg.evaluate('!__app.S.drawing && __app.S.running && !__app.S.mission.challenge'), 'your own 3-corner area is flown, not the starter'
+    assert not errs, errs
+    ctx.close()
+
+
+TESTS = [test_desktop_first_run, test_navigation, test_mobile, test_survey_never_hidden_under_imagery, test_threats_and_report, test_fly_now]
 
 if __name__ == '__main__':
     failed = 0

@@ -12,7 +12,7 @@ export const PRESETS = {
   demo: {
     title: 'Pompeii Quick Survey (starter)', c: [40.7508, 14.4869], shape: 'rect', w: 420, h: 260, bearing: 0, zoom: 17,
     params: { mode: 'area', n: 3, gsd: 5, fwd: 75, side: 65, swath: 25, speed: 8, feat: 12, heritage: false, layer: true, lteLat: 80, lteLoss: 3, loraLoss: 5 },
-    note: 'Starter: three drones sweep a 420 × 260 m block. Press Start. At about 1 minute one drone loses its links and the others pick up its rows. Try cutting a link yourself in the Fleet table.',
+    note: 'Starter: three drones sweep a 420 × 260 m block. Press Fly now. At about 1 minute one drone loses its links and the others pick up its rows. Try cutting a link yourself in the Fleet table.',
     events: [
       { t: 60, d: 1, links: ['lte', 'lora'], up: false, text: 'D2 drops off both links; failsafe RTL expected, then GCS reassigns its remaining rows' },
     ],

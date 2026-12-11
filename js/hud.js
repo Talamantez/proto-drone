@@ -4,6 +4,7 @@ import { S } from './state.js';
 import { logEvent } from './eventlog.js';
 import { renderUi } from './render.js';
 import { tourSignal } from './tour.js';
+import { flyNow } from './flynow.js';
 import { cancelDraw, undoDrawPoint } from './missions.js';
 
 export function faultClick(e) {
@@ -21,15 +22,23 @@ export const mirror = (src, dst, next) => {
   const f = () => { dst.textContent = src.textContent; dst.disabled = src.disabled; if (next) dst.classList.toggle('next', next(src)); };
   new MutationObserver(f).observe(src, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['disabled'] }); f();
 };
-mirror($('btnRun'), $('hudRun'), b => !b.disabled && b.textContent === 'Start' && !S.drawing); mirror($('btnReset'), $('hudReset'));
-$('hudRun').onclick = () => $('btnRun').click(); $('hudReset').onclick = () => $('btnReset').click();
+// Before a run starts, the map's run button is the "Fly now" call to action: always enabled, it sets up whatever is missing and flies.
+const preRun = () => $('btnRun').textContent === 'Start';
+function syncHudRun() {
+  const pre = preRun(), b = $('btnRun');
+  $('hudRun').textContent = pre ? '✈ Fly now' : b.textContent;
+  $('hudRun').disabled = pre ? false : b.disabled;
+  $('hudRun').classList.toggle('fly', pre);
+}
+new MutationObserver(syncHudRun).observe($('btnRun'), { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['disabled'] }); syncHudRun();
+mirror($('btnReset'), $('hudReset'));
+$('hudRun').onclick = () => preRun() ? flyNow({ keepTour: true }) : $('btnRun').click(); $('hudReset').onclick = () => $('btnReset').click();
 
 // On-map drawing controls mirror the sidebar ones, so a phone never needs the settings sheet to draw.
 L.DomEvent.disableClickPropagation($('drawBar'));
 mirror($('btnFinish'), $('dbClose'), b => !b.disabled);
 $('dbDraw').onclick = () => $('btnDraw').click();
 $('dbClose').onclick = () => $('btnFinish').click();
-$('dbDemo').onclick = () => $('btnDemo').click();
 $('dbUndo').onclick = undoDrawPoint;
 $('dbCancel').onclick = cancelDraw;
 
